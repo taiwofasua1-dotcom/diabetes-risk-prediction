@@ -12,11 +12,22 @@ As a dentist researching chairside AI for early detection of systemic disease, I
 - Compared Logistic Regression vs Random Forest
 
 ## Results
-- Random Forest accuracy: 0.74, recall at 0.5 threshold: 0.54
-- Lowering threshold to 0.3 increased recall to 0.78, catching 13 extra diabetic patients at the cost of 18 extra false alarms
-- Most important features: Glucose, BMI, Diabetes Pedigree Function, Age
+- Logistic Regression: 5-fold CV recall 0.701, test accuracy 0.73, recall 0.70 at 0.5 threshold
+- Random Forest: 5-fold CV recall 0.589, test accuracy 0.75, recall 0.57 at 0.5 threshold
+- Lowering Logistic Regression threshold to 0.30 increased recall to 0.815 (10 missed diabetics), precision 0.587
+- For screening, false negatives cost more than false positives, so 0.30 is the preferred threshold, with confirmatory testing for positive cases
+- Top predictors: Glucose, BMI, Age, consistent with clinical expectations
+
+## Methods
+- Median imputation and scaling inside a scikit-learn Pipeline to prevent data leakage
+- class_weight="balanced" to handle class imbalance
+- Stratified train/test split and 5-fold stratified cross-validation
+- Threshold tuning using precision-recall trade-off, not accuracy alone
 
 ## Limitations
-Small dataset, high missingness in Insulin and SkinThickness, no external validation. Screening aid only, not a diagnostic tool.
+- Pima Indians Diabetes dataset: women aged 21+ only, not generalisable to all populations
+- No HbA1c, diet, medication, or family history beyond pedigree function
+- Screening model only, not a diagnostic tool
 
-Tools: Python, Pandas, scikit-learn, Matplotlib
+## Tech
+Python, pandas, scikit-learn, matplotlib
